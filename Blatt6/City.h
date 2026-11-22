@@ -22,7 +22,7 @@ namespace hfu {
         // Kopierkonstruktor
         City(const City& other);
 
-        // Zusatzkonstruktor für 3 Paramter
+        // Zusatzkonstruktor für 3 Parameter
         City(const std::string& name, int x, int y);
 
         // jede Stadt hat einen Namen

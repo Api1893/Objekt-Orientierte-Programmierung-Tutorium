@@ -1,7 +1,7 @@
-#include "City.h"
-#include "Position.h"
 #include <string>
 #include <stdexcept>
+#include "City.h"
+#include "Position.h"
 
 namespace hfu {
     City::City(Position position, std::string* list, int numberOfList)
@@ -16,7 +16,7 @@ namespace hfu {
         : City(other.position, other.pois, other.count) {}
 
     std::string* City::initCity(std::string* list, int numberOfList) {
-        if (list == nullptr && numberOfList > 0 || numberOfList < 0) {
+        if ((list == nullptr && numberOfList > 0) || numberOfList < 0) {
             throw std::invalid_argument ("Fehlereingabe bei der initCity");
         }
 
@@ -29,7 +29,7 @@ namespace hfu {
 
     // Extra Konstruktor für 3 Eingaben
     City::City(const std::string& name, int x, int y)
-    : City(name, x, y, nullptr, 0){}
+        : City(name, x, y, nullptr, 0){}
 
     // Destruktor
     City::~City() {

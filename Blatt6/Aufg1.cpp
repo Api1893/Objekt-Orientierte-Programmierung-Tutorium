@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 #include <cassert>
-#include <exception>
 #include "City.h"
 
 void testCity();
@@ -20,7 +19,7 @@ namespace hfu {
         } catch (...) {}
 
         // Leeres POIs wird übergeben
-        // Dazu wurde im header einen extra Konstruktor dafür angelegt
+        // Dazu wurde im header extra ein Konstruktor dafür angelegt
         // und im .cpp Datei auch
         City empty("Mordor", 47, 11);
         assert(empty.getNumberOfPOIs() == 0);
