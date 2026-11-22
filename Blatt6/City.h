@@ -7,11 +7,10 @@
 namespace hfu {
     class City {
     private:
-        // Aufgabe 5 den alten Konstruktor private machen
         City(Position position, std::string* list, int numberOfList);
         const Position position;
         std::string* pois;
-        int count;  // Anzahl der Sehenswürdigkeiten
+        int count;
         std::string* initCity(std::string* list, int numberOfList);
         void checkIndex(int i) const;
 
@@ -24,6 +23,9 @@ namespace hfu {
 
         // Zusatzkonstruktor für 3 Parameter
         City(const std::string& name, int x, int y);
+
+        // Add Methode implementieren
+        void add(const std::string& place);
 
         // jede Stadt hat einen Namen
         std::string getName() const;

@@ -33,7 +33,15 @@ namespace hfu {
 
     // Destruktor
     City::~City() {
-        delete [] pois;
+        delete[] pois;
+    }
+
+    void City::add(const std::string& place) {
+        std::string* newArrayPois = new std::string[this -> count];
+
+
+
+        delete[] newArrayPois;
     }
 
     void City::setPOI(int i, std::string newPois) const {
