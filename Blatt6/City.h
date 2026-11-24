@@ -27,6 +27,9 @@ namespace hfu {
         // Add Methode implementieren
         void add(const std::string& place);
 
+        // Remove Methode
+        bool remove(const std::string& to_Remove);
+
         // jede Stadt hat einen Namen
         std::string getName() const;
 
