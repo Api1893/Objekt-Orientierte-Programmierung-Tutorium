@@ -25,24 +25,24 @@ namespace hfu {
     }
 
     bool Position::operator<(const Position &other) const {
-        if (compare(other) == -1) return true;
+        if (compare(other) < 0) return true;
         return false;
     }
 
     bool Position::operator>(const Position &other) const {
-        if (compare(other) == 1) return true;
+        if (compare(other) > 0) return true;
         return false;
     }
 
     bool Position::operator<=(const Position& other) const {
-        if (compare(other) == -1 || compare(other) == 0) {
+        if (compare(other) <= 0) {
             return true;
         }
         return false;
     }
 
     bool Position::operator>=(const Position& other) const {
-        if (compare(other) == 1 || compare(other) == 0) {
+        if (compare(other) >= 0) {
             return true;
         }
         return false;
