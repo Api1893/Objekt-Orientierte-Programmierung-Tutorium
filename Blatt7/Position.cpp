@@ -14,34 +14,30 @@ namespace hfu {
         if (y != other.y) return y - other.y;
         return 0;
     }
-
-    /*
-     *  Bei x - other.x kann ein anderer Wert kommen, statt -1 oder 1!
-     */
     
     bool Position::operator == (const Position& other) const {
         if (compare(other) == 0) return true;
         return false;
     }
 
-    bool Position::operator<(const Position &other) const {
+    bool Position::operator < (const Position &other) const {
         if (compare(other) < 0) return true;
         return false;
     }
 
-    bool Position::operator>(const Position &other) const {
+    bool Position::operator > (const Position &other) const {
         if (compare(other) > 0) return true;
         return false;
     }
 
-    bool Position::operator<=(const Position& other) const {
+    bool Position::operator <= (const Position& other) const {
         if (compare(other) <= 0) {
             return true;
         }
         return false;
     }
 
-    bool Position::operator>=(const Position& other) const {
+    bool Position::operator >= (const Position& other) const {
         if (compare(other) >= 0) {
             return true;
         }
@@ -51,6 +47,18 @@ namespace hfu {
     bool Position::operator != (const Position& other) const {
         if (compare(other) != 0) return true;
         return false;
+    }
+
+    void sort(Position* position, int size) {
+        for (int i = 1; i < size; i++) {
+            Position key = position[i];
+            int j = i - 1;
+            while (j >= 0 && position[j] > key) {
+                position[j + 1] = position[j];
+                j = j - 1;
+            }
+            position[j + 1] = key;
+        }
     }
 
     int Position::getX() const {

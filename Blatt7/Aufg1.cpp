@@ -30,5 +30,17 @@ namespace hfu {
         // Testen kleiner gleich Buchstaben
         Position nameGrosserGleichPosition("Mordor", 47, 11);
         assert(position >= nameGrosserGleichPosition);
+
+        std::cout << "-------------- Aufgabe 1 sort -------------" << std::endl;
+        Position positions[3] {
+            Position("Mordor", 5, 1),
+            Position("Auenland", 2, 3),
+            Position("Mordor", 1, 1)
+        };
+        sort(positions, 3);
+
+        for (unsigned int i = 0; i < 3; i++) {
+            std::cout << positions[i].getName() << positions[i].getX() << positions[i].getY() << std::endl;
+        }
     }
 }
