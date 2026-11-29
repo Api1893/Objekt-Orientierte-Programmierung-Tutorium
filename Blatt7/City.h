@@ -47,6 +47,10 @@ namespace hfu {
 
         // es gibt je Stadt eine bestimmte Zahl an Sehenswürdigkeiten.
         int getNumberOfPOIs() const;
+
+        // Aufgabe 2 b)
+        // Überladungsoperator mit friend
+        friend std::ostream& operator << (std::ostream& out, const City& city);
     };
 }
 #endif // OBJEKT_ORIENTIERTE_PROGRAMMIERUNG_TUTORIUM_CITY_H

@@ -91,6 +91,15 @@ namespace hfu {
         return true;
     }
 
+    std::ostream& operator << (std::ostream& out, const City& city) {
+        const int poisCount = city.getNumberOfPOIs();
+        out << city.position;
+        for (int i = 0; i < poisCount; i++) {
+            out << "\n" << city.pois[i];
+        }
+        return out;
+    }
+
     void City::setPOI(int i, std::string newPois) const {
         checkIndex(i);
         this -> pois[i] = newPois;
