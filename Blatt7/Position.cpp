@@ -61,6 +61,13 @@ namespace hfu {
         }
     }
 
+    std::ostream& operator << (std::ostream& out, const Position& position) {
+        out << "Name: " << position.getName()
+            << ", x = " << position.getX()
+            << ", y = " << position.getY();
+        return out;
+    }
+
     int Position::getX() const {
         return x;
     }
