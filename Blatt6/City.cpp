@@ -4,18 +4,18 @@
 #include "Position.h"
 
 namespace hfu {
-    City::City(Position position, std::string* list, int numberOfList)
+    City::City(const Position& position, const std::string* list, int numberOfList)
         :   position(position), pois(initCity(list, numberOfList)), count(numberOfList) {}
 
     // Neuer Konstruktor
-    City::City(const std::string& name, int x, int y, std::string* pois, int length)
+    City::City(const std::string& name, int x, int y, const std::string* pois, int length)
         :   City(Position(name, x, y), pois, length) {}
 
     // Kopierkonstruktor für Tiefenkopie über Konstruktoverkettung
     City::City(const City &other)
         : City(other.position, other.pois, other.count) {}
 
-    std::string* City::initCity(std::string* list, int numberOfList) {
+    std::string* City::initCity(const std::string* list, int numberOfList) {
         if ((list == nullptr && numberOfList > 0) || numberOfList < 0) {
             throw std::invalid_argument ("Fehlereingabe bei der initCity");
         }
@@ -59,10 +59,10 @@ namespace hfu {
         count++;
     }
 
-    bool City::remove(const std::string& city_to_remove) {
+    bool City::remove(const std::string& poi_to_remove) {
         int foundIndex = 0;
         for (int i = 0; i < count; i++) {
-            if (pois[i] != city_to_remove) {
+            if (pois[i] != poi_to_remove) {
                 foundIndex++;
             }
         }
@@ -78,7 +78,7 @@ namespace hfu {
 
         int newIndex = 0;
         for (int i = 0; i < count; i++) {
-            if (pois[i] != city_to_remove) {
+            if (pois[i] != poi_to_remove) {
                 newArray[newIndex] = pois[i];
                 newIndex++;
             }
@@ -91,12 +91,12 @@ namespace hfu {
         return true;
     }
 
-    void City::setPOI(int i, std::string newPois) const {
+    void City::setPOI(int i, const std::string& newPois) {
         checkIndex(i);
         this -> pois[i] = newPois;
     }
 
-    std::string City::getPOI(int i) const {
+    const std::string& City::getPOI(int i) const {
         checkIndex(i);
         return pois[i];
     }
@@ -105,7 +105,7 @@ namespace hfu {
         return this -> position.getX();
     }
 
-    std::string City::getName() const {
+    const std::string& City::getName() const {
         return this -> position.getName();
     }
 

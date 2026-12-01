@@ -7,15 +7,15 @@
 namespace hfu {
     class City {
     private:
-        City(Position position, std::string* list, int numberOfList);
+        City(const Position& position, const std::string* list, int numberOfList);
         const Position position;
         std::string* pois;
         int count;
-        std::string* initCity(std::string* list, int numberOfList);
+        std::string* initCity(const std::string* list, int numberOfList);
         void checkIndex(int i) const;
 
     public:
-        City(const std::string& name, int x, int y, std::string* pois, int length);
+        City(const std::string& name, int x, int y, const std::string* pois, int length);
         ~City();    // Destruktor deklaration
 
         // Kopierkonstruktor
@@ -31,7 +31,7 @@ namespace hfu {
         bool remove(const std::string& to_Remove);
 
         // jede Stadt hat einen Namen
-        std::string getName() const;
+        const std::string& getName() const;
 
         // jede Stadt hat eine x-Koordinate
         int getX() const;
@@ -40,10 +40,10 @@ namespace hfu {
         int getY() const;
 
         // jede Stadt hat Sehenswürdigkeiten (Points of Interest), auf die man zugreifen kann
-        std::string getPOI(int i) const;
+        const std::string& getPOI(int i) const;
 
         // jede Stadt hat Sehenswürdigkeiten (Points of Interest), die man ändern kann
-        void setPOI(int i, std::string newPois) const;
+        void setPOI(int i, const std::string& newPois);
 
         // es gibt je Stadt eine bestimmte Zahl an Sehenswürdigkeiten.
         int getNumberOfPOIs() const;

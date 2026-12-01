@@ -18,9 +18,9 @@ namespace hfu {
             assert(false);
         } catch (...) {}
 
-        // Leeres POIs wird übergeben
-        // Dazu wurde im header extra ein Konstruktor dafür angelegt
-        // und im .cpp Datei auch
+        // Stadt ohne POIs: nur Name und Koordinaten werden übergeben.
+        // Dafür gibt es einen eigenen Konstruktor City(name, x, y),
+        // der per Konstruktorverkettung nullptr und 0 ergänzt.
         City empty("Mordor", 47, 11);
         assert(empty.getNumberOfPOIs() == 0);
     }
