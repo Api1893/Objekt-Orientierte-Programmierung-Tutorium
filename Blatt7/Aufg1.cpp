@@ -5,7 +5,7 @@
 
 namespace hfu {
     void task1() {
-        std::cout << "-------------- Aufgabe 1 ----------------" << std::endl;
+        std::cout << "------------- Aufgabe 1 ---------------" << std::endl;
         // Testen obs gleich ist
         Position position("Mordor", 47, 11);
         Position same("Mordor", 47, 11);
