@@ -2,13 +2,14 @@
 #define OBJEKT_ORIENTIERTE_PROGRAMMIERUNG_TUTORIUM_CITY_H
 
 #include <string>
+#include <iostream>
 #include "Position.h"
 
 namespace hfu {
     class City {
     private:
         City(const Position& position, const std::string* list, int numberOfList);
-        const Position position;
+        Position position;
         std::string* pois;
         int count;
         std::string* initCity(const std::string* list, int numberOfList);
@@ -47,6 +48,9 @@ namespace hfu {
 
         // es gibt je Stadt eine bestimmte Zahl an Sehenswürdigkeiten.
         int getNumberOfPOIs() const;
+
+        //Aufgabe 3
+        City& operator = (const City& other);
 
         // Aufgabe 2 b)
         // Überladungsoperator mit friend

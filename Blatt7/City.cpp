@@ -100,6 +100,18 @@ namespace hfu {
         return out;
     }
 
+    // Aufgabe 3
+    City& City::operator = (const City& other) {
+        if (this != &other)
+        {
+            position = other.position;
+            delete[] pois;
+            pois = initCity(other.pois, other.count);
+            count = other.count;
+        }
+        return* this;
+    }
+
     void City::setPOI(int i, const std::string& newPois) {
         checkIndex(i);
         this -> pois[i] = newPois;
