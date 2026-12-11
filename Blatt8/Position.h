@@ -26,6 +26,17 @@ namespace hfu{
         friend std::ostream& operator << (std::ostream& out, const Position& position);
     };
 
-    void sort(Position* position, int size);
+    template <typename T> 
+    void sort(T* position, int size) {
+        for (int i = 1; i < size; i++) {
+            T key = position[i];
+            int j = i - 1;
+            while (j >= 0 && position[j] > key) {
+                position[j + 1] = position[j];
+                j = j - 1;
+            }
+            position[j + 1] = key;
+        }
+    }
 }
 #endif //OBJEKT_ORIENTIERTE_PROGRAMMIERUNG_TUTORIUM_POSITION_H

@@ -49,18 +49,6 @@ namespace hfu {
         return false;
     }
 
-    void sort(Position* position, int size) {
-        for (int i = 1; i < size; i++) {
-            Position key = position[i];
-            int j = i - 1;
-            while (j >= 0 && position[j] > key) {
-                position[j + 1] = position[j];
-                j = j - 1;
-            }
-            position[j + 1] = key;
-        }
-    }
-
     std::ostream& operator << (std::ostream& out, const Position& position) {
         out << "Name: " << position.getName()
             << ", x = " << position.getX()
