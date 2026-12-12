@@ -5,7 +5,7 @@
 
 namespace hfu {
       void task1c() {
-            std::cout << "------------- Aufgabe 1 b) ---------------" << std::endl;
+            std::cout << "------------- Aufgabe 1 c) ---------------" << std::endl;
             char chars[4]{'B', 'a', 'A', 'x'};
             char expected[4]{'a', 'A', 'B', 'x'};
             sort(chars, 4);
