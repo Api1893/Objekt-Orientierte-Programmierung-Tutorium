@@ -29,27 +29,26 @@ namespace hfu
         friend std::ostream &operator<<(std::ostream &out, const Position &position);
     };
 
-    // Spezialisierung Blatt 8
+    // Spezialisierung Aufgabe 1 c) Blatt 8
     template <typename C>
-    const C &minimum(const C &t1, const C &t2) {
-        if (t1 < t2)
-            return t1;
-        return t2;
+    bool isGreater(const C &t1, const C &t2) {
+        return t1 > t2;
     }
     template <>
-    inline const char &minimum(const char &c1, const char &c2) {
-        if (std::tolower(c1) < std::tolower(c2))
-            return c1;
-        return c2;
+    inline bool isGreater(const char &c1, const char &c2) {
+        if (std::tolower(c1) != std::tolower(c2)) {
+            return std::tolower(c1) > std::tolower(c2);
+        }
+        return c1 < c2;
     }
 
-    // Aufgabe 1 von Blatt 8
+    // Aufgabe 1 a) Blatt 8
     template <typename T>
     void sort(T *position, int size) {
         for (int i = 1; i < size; i++) {
             T key = position[i];
             int j = i - 1;
-            while (j >= 0 && position[j] > key) {
+            while (j >= 0 && isGreater(position[j], key)) {
                 position[j + 1] = position[j];
                 j = j - 1;
             }
