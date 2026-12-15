@@ -3,6 +3,8 @@
 
 #include <string>
 #include <iostream>
+#include <memory>
+
 #include "Position.h"
 
 namespace hfu {
@@ -10,14 +12,13 @@ namespace hfu {
     private:
         City(const Position& position, const std::string* list, int numberOfList);
         Position position;
-        std::string* pois;
+        std::unique_ptr<std::string[]> pois;
         int count;
         std::string* initCity(const std::string* list, int numberOfList);
         void checkIndex(int i) const;
 
     public:
         City(const std::string& name, int x, int y, const std::string* pois, int length);
-        ~City();    // Destruktor deklaration
 
         // Kopierkonstruktor
         City(const City& other);

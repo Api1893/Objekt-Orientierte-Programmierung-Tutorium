@@ -5,10 +5,8 @@
 #include <iostream>
 #include <cctype>
 
-namespace hfu
-{
-    class Position
-    {
+namespace hfu {
+    class Position {
     private:
         std::string name;
         int x;
@@ -34,6 +32,7 @@ namespace hfu
     bool isGreater(const C &t1, const C &t2) {
         return t1 > t2;
     }
+
     template <>
     inline bool isGreater(const char &c1, const char &c2) {
         if (std::tolower(c1) != std::tolower(c2)) {

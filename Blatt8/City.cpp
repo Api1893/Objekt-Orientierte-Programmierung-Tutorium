@@ -31,11 +31,6 @@ namespace hfu {
     City::City(const std::string& name, int x, int y)
         : City(name, x, y, nullptr, 0){}
 
-    // Destruktor
-    City::~City() {
-        delete[] pois;
-    }
-
     // -------------------------- Methoden -------------------------
     void City::add(const std::string& place) {
         std::string* newArrayPois = new std::string[count + 1];
@@ -47,13 +42,7 @@ namespace hfu {
         }
 
         newArrayPois[count] = place;
-
-        // Kontrolle obs drin ist
-        //std::cout << newArrayPois[2] << std::endl;
-
-        delete[] pois;
-
-        // Neues Array auf pois zuweisen
+        
         pois = newArrayPois;
 
         count++;
@@ -100,10 +89,8 @@ namespace hfu {
         return out;
     }
 
-    // Aufgabe 3
     City& City::operator = (const City& other) {
-        if (this != &other)
-        {
+        if (this != &other) {
             position = other.position;
             delete[] pois;
             pois = initCity(other.pois, other.count);
