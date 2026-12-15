@@ -24,7 +24,7 @@ namespace hfu{
         bool operator > (const Position& other) const;
         bool operator <= (const Position& other) const;
         bool operator >= (const Position& other) const;
-        // Aufgabe 2 Operator <<
+        // Aufgabe 2 Operator << friend notwendig, weil private von position & pois
         friend std::ostream& operator << (std::ostream& out, const Position& position);
     };
 
