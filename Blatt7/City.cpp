@@ -91,20 +91,19 @@ namespace hfu {
         return true;
     }
 
-    // 2 b)
     std::ostream& operator << (std::ostream& out, const City& city) {
         const int poisCount = city.getNumberOfPOIs();
         out << city.position;
         for (int i = 0; i < poisCount; i++) {
             out << "\n" << city.pois[i];
         }
-        // Gibt std::cout zurück
         return out;
     }
 
     // Aufgabe 3
     City& City::operator = (const City& other) {
-        if (this != &other) {
+        if (this != &other)
+        {
             position = other.position;
             delete[] pois;
             pois = initCity(other.pois, other.count);
