@@ -5,77 +5,27 @@
 
 namespace hfu {
     City::City(const Position& position, const std::string* list, int numberOfList)
-        :   position(position), pois(initCity(list, numberOfList)), count(numberOfList) {}
+        :   position(position), pois(list, list + numberOfList) {}
 
     // Neuer Konstruktor
     City::City(const std::string& name, int x, int y, const std::string* pois, int length)
         :   City(Position(name, x, y), pois, length) {}
 
-    // Kopierkonstruktor für Tiefenkopie über Konstruktoverkettung
-    City::City(const City &other)
-        : City(other.position, other.pois.get(), other.count) {}
-
-    std::unique_ptr<std::string[]> City::initCity(const std::string* list, int numberOfList) {
-        if ((list == nullptr && numberOfList > 0) || numberOfList < 0) {
-            throw std::invalid_argument ("Fehlereingabe bei der initCity");
-        }
-
-        auto newList = std::make_unique<std::string[]>(numberOfList);
-        for (int j = 0; j < numberOfList; j++) {
-            newList[j] = list[j];
-        }
-        return newList;
-    }
 
     // Extra Konstruktor für 3 Eingaben
     City::City(const std::string& name, int x, int y)
-        : City(name, x, y, nullptr, 0){}
+        : City(name, x, y, nullptr, 0) {}
 
     // -------------------------- Methoden -------------------------
     void City::add(const std::string& place) {
-        auto newArrayPois = std::make_unique<std::string[]>(count + 1);
-
-        // Altes Array kopieren
-        for (int i = 0; i < count; i++) {
-            newArrayPois[i] = pois[i];
-        }
-
-        newArrayPois[count] = place;
-        
-        pois.swap(newArrayPois);
-
-        count++;
+        pois.push_back(place);
     }
 
     bool City::remove(const std::string& city_to_remove) {
-        int foundIndex = 0;
-        for (int i = 0; i < count; i++) {
-            if (pois[i] != city_to_remove) {
-                foundIndex++;
-            }
+        poisList result; 
+        for (const auto& poi : pois) {
+            pois.push_back(city_to_remove);
         }
-
-        int newLength = foundIndex;
-
-        if (foundIndex == count) {
-            return false;
-        }
-
-        // Im neuen Array auf dem Platz einfügen was frei geworden ist
-        auto newArray = std::make_unique<std::string[]>(newLength);
-
-        int newIndex = 0;
-        for (int i = 0; i < count; i++) {
-            if (pois[i] != city_to_remove) {
-                newArray[newIndex] = pois[i];
-                newIndex++;
-            }
-        }
-
-        // Altes Array frei geben
-        pois.swap(newArray);
-        count = foundIndex;
-        return true;
     }
 
     std::ostream& operator << (std::ostream& out, const City& city) {
@@ -85,15 +35,6 @@ namespace hfu {
             out << "\n" << city.pois[i];
         }
         return out;
-    }
-
-    City& City::operator = (const City& other) {
-        if (this != &other) {
-            position = other.position;
-            pois = initCity(other.pois.get(), other.count);
-            count = other.count;
-        }
-        return* this;
     }
 
     void City::setPOI(int i, const std::string& newPois) {
@@ -119,10 +60,10 @@ namespace hfu {
     }
 
     int City::getNumberOfPOIs() const {
-        return this -> count;
+        return this -> pois.size();
     }
 
     void City::checkIndex(int i) const{
-        if (i >= count || i < 0) throw std::invalid_argument ("Index ausserhalb des Bereichs");
+        if (i >= getNumberOfPOIs() || i < 0) throw std::invalid_argument ("Index ausserhalb des Bereichs");
     }
 }

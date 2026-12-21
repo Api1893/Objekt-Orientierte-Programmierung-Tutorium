@@ -3,7 +3,7 @@
 
 #include <string>
 #include <iostream>
-#include <memory>
+#include <vector>
 
 #include "Position.h"
 
@@ -12,16 +12,15 @@ namespace hfu {
     private:
         City(const Position& position, const std::string* list, int numberOfList);
         Position position;
-        std::unique_ptr<std::string[]> pois;
-        int count;
-        std::unique_ptr<std::string[]> initCity(const std::string* list, int numberOfList);
+
+        // Aufgabenblatt 9
+        typedef std::vector<std::string> poisList;
+        poisList pois;
+
         void checkIndex(int i) const;
 
     public:
         City(const std::string& name, int x, int y, const std::string* pois, int length);
-
-        // Kopierkonstruktor
-        City(const City& other);
 
         // Zusatzkonstruktor für 3 Parameter
         City(const std::string& name, int x, int y);
@@ -50,11 +49,6 @@ namespace hfu {
         // es gibt je Stadt eine bestimmte Zahl an Sehenswürdigkeiten.
         int getNumberOfPOIs() const;
 
-        //Aufgabe 3
-        City& operator = (const City& other);
-
-        // Aufgabe 2 b)
-        // Überladungsoperator mit friend
         friend std::ostream& operator << (std::ostream& out, const City& city);
     };
 }
