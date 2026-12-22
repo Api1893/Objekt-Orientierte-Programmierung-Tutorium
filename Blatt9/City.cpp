@@ -23,7 +23,7 @@ namespace hfu {
 
     bool City::remove(const std::string& city_to_remove) {
         poisList result; 
-        for (const auto& poi : result) {
+        for (const auto& poi : pois) {
             if (poi != city_to_remove) {
                 result.push_back(poi);
             }
@@ -33,14 +33,13 @@ namespace hfu {
             return false;
         }
         pois = result;
-        return true;;
+        return true;
     }
 
     std::ostream& operator << (std::ostream& out, const City& city) {
-        const int poisCount = city.getNumberOfPOIs();
         out << city.position;
-        for (int i = 0; i < poisCount; i++) {
-            out << "\n" << city.pois[i];
+        for (const auto& poi : city.pois) {
+            out << "\n" << poi;
         }
         return out;
     }
