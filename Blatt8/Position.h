@@ -29,12 +29,12 @@ namespace hfu {
 
     // Spezialisierung Aufgabe 1 c) Blatt 8
     template <typename C>
-    bool isGreater(const C &t1, const C &t2) {
+    bool isGreater(const C& t1, const C& t2) {
         return t1 > t2;
     }
 
     template <>
-    inline bool isGreater(const char &c1, const char &c2) {
+    bool isGreater(const char &c1, const char &c2) {
         if (std::tolower(c1) != std::tolower(c2)) {
             return std::tolower(c1) > std::tolower(c2);
         }
@@ -43,7 +43,7 @@ namespace hfu {
 
     // Aufgabe 1 a) Blatt 8
     template <typename T>
-    void sort(T *position, int size) {
+    void sort(T* position, int size) {
         for (int i = 1; i < size; i++) {
             T key = position[i];
             int j = i - 1;

@@ -4,10 +4,8 @@
 
 #include "Position.h"
 
-namespace hfu
-{
-    void task1a()
-    {
+namespace hfu {
+    void task1a() {
         std::cout << "------------- Aufgabe 1 a)---------------" << std::endl;
         // Test ob sort auch geht
         int zahlen[4]{3, 1, 4, 2};
